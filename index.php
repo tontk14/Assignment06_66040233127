@@ -94,6 +94,13 @@ function e($str) {
             <p>เลือกหลักสูตรและจำนวนวันอบรม 1–3 วัน</p>
         </header>
 
+        <div class="test-bar">
+            <span>กรอกข้อมูลทดสอบ:</span>
+            <button type="button" data-test="valid">ข้อมูลถูกต้อง</button>
+            <button type="button" data-test="invalid">ข้อมูลผิดหลายฟิลด์</button>
+            <button type="button" data-test="escape">Output Escaping</button>
+        </div>
+
         <?php if (!empty($errors)): ?>
             <div class="alert alert-error" role="alert">
                 <strong>กรุณาแก้ไขข้อมูลที่ไม่ถูกต้อง</strong>
@@ -232,6 +239,32 @@ function e($str) {
         <?php endif; ?>
         </aside>
         </main>
+
+        <footer class="developer">
+            ผู้พัฒนา: นายจิรพงค์ วิเชียรพงค์ รหัสนักศึกษา 66040233127 สาขา IT
+        </footer>
     </div>
+    <script>
+        // เติมค่าลงฟอร์มเท่านั้น ต้องกดปุ่มลงทะเบียนเองเพื่อให้ Server ตรวจสอบ
+        const valid = {
+            applicant_id: 'TR001',
+            full_name: 'สมชาย ใจดี',
+            email: 'somchai@example.com',
+            course: 'Web Development',
+            days: '2'
+        };
+        const tests = {
+            valid: valid,
+            invalid: { ...valid, applicant_id: 'AB001', email: 'somchai@', days: '4' },
+            escape: { ...valid, full_name: '<b>Somchai</b>' }
+        };
+        document.querySelectorAll('[data-test]').forEach(button => {
+            button.addEventListener('click', () => {
+                for (const [id, value] of Object.entries(tests[button.dataset.test])) {
+                    document.getElementById(id).value = value;
+                }
+            });
+        });
+    </script>
 </body>
 </html>

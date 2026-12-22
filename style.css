@@ -146,3 +146,29 @@ h2 { font-size: 1.15rem; margin-bottom: 12px; }
     .layout, form { grid-template-columns: minmax(0, 1fr); }
     form, .price-card, .result-card { padding: 22px; }
 }
+
+.test-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.test-bar button {
+    font: inherit;
+    color: var(--blue);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 16px;
+    cursor: pointer;
+}
+.test-bar button:hover { border-color: var(--blue); }
+
+.developer {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    color: var(--muted);
+}
