@@ -1,0 +1,148 @@
+:root {
+    --ink: #17264a;
+    --blue: #2f54d9;
+    --blue-dark: #2340b0;
+    --mist: #eef1f8;
+    --line: #d5dbea;
+    --muted: #5d6884;
+    --red: #bd2130;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: "Anuphan", "Segoe UI", Tahoma, sans-serif;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--mist);
+    min-height: 100vh;
+}
+
+.container { max-width: 1040px; margin: 0 auto; padding: 24px 20px; }
+
+.hero {
+    color: #fff;
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 20px 28px;
+    margin-bottom: 16px;
+}
+.hero h1 { font-size: clamp(1.35rem, 3vw, 1.75rem); line-height: 1.4; }
+.hero p { color: #bdc8ea; }
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+/* ฟอร์มจัดเป็น 2 ช่องต่อแถว ส่วนอีเมลและปุ่มเต็มแถว */
+form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    align-content: start;
+}
+.form-group:nth-child(3), .btn-submit { grid-column: 1 / -1; }
+
+form, .price-card, .result-card {
+    position: relative;
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid var(--line);
+}
+
+.form-group { margin-bottom: 18px; }
+
+label { display: block; font-weight: 600; margin-bottom: 6px; }
+
+input, select {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    font: inherit;
+    color: inherit;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    transition: border-color .15s, box-shadow .15s;
+}
+input::placeholder { color: #98a1b8; }
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(47, 84, 217, .18);
+}
+input.is-invalid, select.is-invalid { border-color: var(--red); background: #fff7f7; }
+.error-text { display: block; color: var(--red); font-size: .875rem; margin-top: 4px; }
+
+.btn-submit {
+    width: 100%;
+    height: 50px;
+    margin-top: 6px;
+    font: inherit;
+    font-weight: 700;
+    color: #fff;
+    background: var(--blue);
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .15s;
+}
+.btn-submit:hover { background: var(--blue-dark); }
+.btn-submit:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.alert {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 12px;
+    padding: 12px 20px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: #fdecee;
+    border: 1px solid #f3bcc1;
+    color: #8f1a26;
+}
+
+h2 { font-size: 1.15rem; margin-bottom: 12px; }
+
+.price-card ul { list-style: none; }
+.price-card li {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+}
+.price-card strong { white-space: nowrap; }
+
+/* ผลลัพธ์แบบบัตรเข้าอบรม */
+.result-card { border-top: 8px solid #12805c; }
+.result-card h2 { color: #0d6346; }
+
+.result-table, .result-table tbody { display: block; width: 100%; }
+.result-table tr { display: grid; grid-template-columns: 40% minmax(0, 1fr); }
+.result-table th, .result-table td {
+    text-align: left;
+    padding: 8px 0;
+    overflow-wrap: anywhere;
+}
+.result-table th { padding-right: 8px; font-weight: 400; color: var(--muted); }
+
+/* เส้นปรุฉีกบัตร ก่อนยอดรวม */
+.result-table tr.total-row {
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 2px dashed var(--line);
+    margin-top: 14px;
+    padding-top: 12px;
+}
+.result-table .total-row th, .result-table .total-row td { padding: 0; }
+.result-table .total-row td { font-size: 2rem; font-weight: 700; color: #0d6346; }
+
+@media (max-width: 760px) {
+    .layout, form { grid-template-columns: minmax(0, 1fr); }
+    form, .price-card, .result-card { padding: 22px; }
+}
